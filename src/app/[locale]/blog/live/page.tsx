@@ -13,14 +13,39 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  // The PHP pretty-URL handler changes the existing title element before
-  // serving a post shell. Keep a real localized fallback for direct shell use.
+  // The PHP pretty-URL handler (api/post.php) swaps placeholder values in
+  // this shell's <head> for each post's real SEO data. These placeholders
+  // must exist as EXISTING elements so set_attr() can target them — React
+  // hydration requires the served head to stay structurally identical to the
+  // client tree, so we never add/remove head nodes in PHP.
+  const ogLocale = locale === "fa" ? "fa_IR" : "en_US";
+  const defaultOgImage = "/images/og-default.jpg";
+  const siteTitle = locale === "fa" ? "مقاله" : "Article";
+  // Non-empty placeholders so Next.js renders the <meta> tags — PHP's
+  // set_attr() swaps these placeholder values for each post's real SEO data.
+  // Empty strings/arrays would be omitted by Next.js, leaving no element
+  // for PHP to target (React hydration forbids adding head nodes).
   return {
-    title: locale === "fa" ? "مقاله" : "Article",
+    title: siteTitle,
+    description: siteTitle,
+    keywords: [siteTitle],
     robots: { index: true, follow: true },
+    alternates: {
+      canonical: "/",
+    },
     openGraph: {
-      title: locale === "fa" ? "مقاله" : "Article",
+      title: siteTitle,
+      description: siteTitle,
       type: "article",
+      url: "/",
+      locale: ogLocale,
+      images: [{ url: defaultOgImage }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: siteTitle,
+      description: siteTitle,
+      images: [defaultOgImage],
     },
   };
 }
