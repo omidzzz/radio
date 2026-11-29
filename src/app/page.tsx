@@ -4,6 +4,7 @@ import { LocaleProvider } from "@/components/providers/LocaleProvider";
 import { BookingModalProvider } from "@/components/forms/BookingModalProvider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import FloatingContactLazy from "@/components/feedback/FloatingContactLazy";
 import HeroSlider from "@/components/home/HeroSlider";
 import HeroMobile from "@/components/home/HeroMobile";
 import AchievementsOverview from "@/components/home/AchievementsOverview";
@@ -43,6 +44,18 @@ export default async function HomePage() {
           </div>
           <StickyBookingBar label={dict.home.bookConsultation} isFa={isFa} />
           <Footer />
+          <FloatingContactLazy
+            labels={{
+              telegram: dict.floating.telegram,
+              whatsapp: dict.floating.whatsapp,
+              phone: dict.floating.phone,
+              backToTop: dict.footer.backToTop,
+              officeHours: dict.contact.officeHours,
+              openNow: dict.contact.openNow,
+              closedNow: dict.contact.closedNow,
+            }}
+            locale={locale}
+          />
         </div>
       </BookingModalProvider>
     </LocaleProvider>

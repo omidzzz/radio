@@ -71,11 +71,11 @@ const en = {
     bookConsultation: "Book a Consultation",
     exploreServices: "Explore Services",
     heroSlide2: {
-      badge: "Clinical Focus",
-      title1: "Neuro-oncology,",
-      title2: "with precision",
+      badge: "Clinical Expertise",
+      title1: "Radiotherapy,",
+      title2: "with precision and expertise",
       subtitle:
-        "Clinical practice focused on tumors of the central nervous system, backed by experience in advanced radiotherapy, contouring and treatment planning, and by specialized neuro-oncology training sessions.",
+        "Clinical practice in cancer diagnosis and treatment, with a focus on advanced radiotherapy, treatment design and planning, contouring, and delivering precise treatment approaches tailored to each patient's individual needs.",
       ctaPrimary: "About Me",
       ctaSecondary: "Contact",
     },
@@ -299,7 +299,7 @@ const en = {
         "IMRT training course in Istanbul, Türkiye.",
       ],
     },
-    thesisSupervisors: ["Dr. Sasan Zarmoju", "Dr. Hojatollah Shahparian"],
+    thesisSupervisors: ["Dr. Sasan Zarmoju", "Dr. Hojatollah Shahbazian"],
   },
   services: {
     title: "Our Services",
@@ -308,24 +308,29 @@ const en = {
     catalog: {
       eyebrow: "Treatment options",
       title: "Treatment Atlas",
-      introduction: "Explore two groups of radiotherapy services, organized by the goal of treatment or the area being treated.",
-      consultationNote: "At your consultation, the doctor will review your options based on the location of the lesion, your treatment goals, and your circumstances.",
+      introduction:
+        "Explore two groups of radiotherapy services, organized by the goal of treatment or the area being treated.",
+      consultationNote:
+        "At your consultation, the doctor will review your options based on the location of the lesion, your treatment goals, and your circumstances.",
       groups: [
         {
           id: "external-beam",
           title: "External Beam Radiation Therapy",
           codes: ["EBRT"],
-          description: "A machine outside the body directs radiation to the area being treated.",
+          description:
+            "A machine outside the body directs radiation to the area being treated.",
           branches: [
             {
               id: "definitive-perioperative",
               title: "Definitive Radiotherapy or Radiotherapy with Surgery",
-              description: "Radiotherapy can be the main treatment or, when appropriate, be given before or after surgery.",
+              description:
+                "Radiotherapy can be the main treatment or, when appropriate, be given before or after surgery.",
             },
             {
               id: "palliative",
               title: "Palliative Radiotherapy",
-              description: "Used to relieve pain or other symptoms caused by cancer, including pain from bone metastases.",
+              description:
+                "Used to relieve pain or other symptoms caused by cancer, including pain from bone metastases.",
             },
           ],
         },
@@ -333,19 +338,22 @@ const en = {
           id: "stereotactic",
           title: "Radiosurgery and Stereotactic Radiotherapy",
           codes: ["SRS", "FSRT", "SBRT"],
-          description: "Forms of external beam radiotherapy that focus radiation precisely on a defined target.",
+          description:
+            "Forms of external beam radiotherapy that focus radiation precisely on a defined target.",
           branches: [
             {
               id: "brain",
               title: "Treatment for Brain Lesions",
               codes: ["SRS", "FSRT"],
-              description: "For selected brain lesions, options include stereotactic radiosurgery and fractionated stereotactic radiotherapy, which is given over multiple sessions.",
+              description:
+                "For selected brain lesions, options include stereotactic radiosurgery and fractionated stereotactic radiotherapy, which is given over multiple sessions.",
             },
             {
               id: "body",
               title: "Stereotactic Body Radiotherapy",
               codes: ["SBRT"],
-              description: "Focused radiotherapy for selected lesions outside the brain, including in these areas:",
+              description:
+                "Focused radiotherapy for selected lesions outside the brain, including in these areas:",
               sites: ["Liver", "Lung", "Spine", "Pancreas", "Prostate"],
             },
           ],
@@ -381,23 +389,28 @@ const en = {
     stat4Label: "Average minutes per session",
     journey: {
       title: "Your Treatment Journey",
-      introduction: "What to expect from your first consultation through follow-up care.",
+      introduction:
+        "What to expect from your first consultation through follow-up care.",
       points: [
         {
           title: "Consultation & Assessment",
-          description: "A radiation oncologist reviews your medical history and imaging to choose the most suitable treatment option.",
+          description:
+            "A radiation oncologist reviews your medical history and imaging to choose the most suitable treatment option.",
         },
         {
           title: "Imaging & Planning",
-          description: "CT simulation and advanced imaging are used to design a precise, fully personalized treatment plan (contouring and plan design).",
+          description:
+            "CT simulation and advanced imaging are used to design a precise, fully personalized treatment plan (contouring and plan design).",
         },
         {
           title: "Treatment Sessions",
-          description: "Short sessions of 15 to 30 minutes on advanced equipment, with continuous monitoring by the treatment team.",
+          description:
+            "Short sessions of 15 to 30 minutes on advanced equipment, with continuous monitoring by the treatment team.",
         },
         {
           title: "Follow-up & Care",
-          description: "Check-ups during treatment, follow-up imaging, review of your response to treatment, and ongoing support after your course ends.",
+          description:
+            "Check-ups during treatment, follow-up imaging, review of your response to treatment, and ongoing support after your course ends.",
         },
       ],
     },
@@ -698,7 +711,8 @@ const en = {
   },
 
   article: {
-    aiDisclosure: "This article was researched and edited with AI assistance.",
+    aiDisclosure:
+      "These articles were researched and edited with AI assistance.",
   },
 };
 

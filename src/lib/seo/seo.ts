@@ -50,11 +50,11 @@ export const siteConfig = {
   },
   hours: clinicSchedule.weekdays.map(day => ({ day: dayNames.en[day], opens: clinicSchedule.opens, closes: clinicSchedule.closes })),
   socials: {
-    instagram: "https://instagram.com/radiotherapyclinic",
+    instagram: "https://www.instagram.com/dr.parighadamgahi/",
     linkedin: "https://linkedin.com/company/radiotherapyclinic",
     googleBusiness: "https://g.page/radiotherapyclinic",
-    telegram: "https://t.me/radiotherapyclinic",
-    whatsapp: "https://wa.me/989124599949",
+    /* telegram: "https://t.me/radiotherapyclinic", — disabled until client provides correct info */
+    /* whatsapp: "https://wa.me/989124599949", — disabled until client provides correct info */
   },
   keywords: [
     "دکتر پری قدمگاهی",

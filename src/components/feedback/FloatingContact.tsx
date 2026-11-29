@@ -7,7 +7,7 @@ import OfficeHours from "@/components/ui/OfficeHours";
 import { useClinicCopy } from "@/components/providers/ClinicCopyProvider";
 import OfficeStatus from "@/components/ui/OfficeStatus";
 import { useScrollProgress } from "@/lib/hooks/useScrollProgress";
-import { ArrowUpIcon, ClockIcon, PhoneIcon, TelegramIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { ArrowUpIcon, ClockIcon, PhoneIcon } from "@/components/ui/icons";
 
 export interface FloatingContactLabels {
   telegram: string;
@@ -94,6 +94,7 @@ export default function FloatingContact({
             </section>
           )}
         </div>
+        {/* Telegram — disabled until client provides correct info
         <a
           href={siteConfig.socials.telegram}
           target="_blank"
@@ -104,6 +105,8 @@ export default function FloatingContact({
         >
           <TelegramIcon className="relative z-10 h-5 w-5" />
         </a>
+        */}
+        {/* WhatsApp — disabled until client provides correct info
         <a
           href={siteConfig.socials.whatsapp}
           target="_blank"
@@ -114,6 +117,7 @@ export default function FloatingContact({
         >
           <WhatsAppIcon className="relative z-10 h-5 w-5" />
         </a>
+        */}
         <a
           href={siteConfig.mobileHref}
           className="float-chat-btn float-contact-btn float-phone-btn"

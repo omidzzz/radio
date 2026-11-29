@@ -29,10 +29,17 @@ export default function BlogListing({ posts, locale }: { posts: BlogPostSummary[
           const enContent = translations?.en ?? {};
           const image = row.featuredImage as { src?: string } | undefined;
           const id = Number(row.id);
+          const slug = typeof row.slug === "string" ? row.slug : undefined;
           const publishedAt = typeof row.date === "string" && row.date ? new Date(row.date.replace(" ", "T") + (row.date.endsWith("Z") ? "" : "Z")).toISOString() : undefined;
+          const excerpt = fa ? String(faContent.excerpt || "") : String(enContent.excerpt || faContent.excerpt || "");
+          // Use readMinutes from server-side SQLite data (computed from actual
+          // article content during post creation/update), matching by slug since
+          // the PHP API and SQLite use different ID spaces. Fall back to the
+          // API's readMinutes if available, then to title+excerpt estimation.
+          const serverPost = slug ? posts.find((p) => p.slug === slug) : undefined;
           return {
             id: Number.isFinite(id) && id > 0 ? id : index + 1,
-            slug: typeof row.slug === "string" ? row.slug : undefined,
+            slug,
             titleFA: String(faContent.title || row.title || ""),
             titleEN: String(enContent.title || "") || undefined,
             excerptFA: String(faContent.excerpt || ""),
@@ -42,7 +49,7 @@ export default function BlogListing({ posts, locale }: { posts: BlogPostSummary[
             categoryFA: String(row.category || "مقالات آموزشی"),
             categoryEN: String(row.category || "Educational articles"),
             image: image?.src || undefined,
-            readMinutes: Math.max(1, Number(row.readMinutes) || 1),
+            readMinutes: serverPost?.readMinutes ?? Number(row.readMinutes) ?? Math.max(1, Math.ceil((String(faContent.title || row.title || "") + " " + String(faContent.excerpt || "")).replace(/<[^>]*>/g, " ").trim().split(/\s+/).filter(Boolean).length / 180)),
             publishedAt,
             views: Number(row.views) || undefined,
           };

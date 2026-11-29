@@ -16,6 +16,7 @@ export default function ShareButtons({ title, url, isFa = true }: ShareButtonsPr
   const encodedUrl = encodeURIComponent(fullUrl);
 
   const shareLinks = [
+    /* Telegram — disabled until client provides correct info
     {
       name: "Telegram",
       href: `https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`,
@@ -25,6 +26,8 @@ export default function ShareButtons({ title, url, isFa = true }: ShareButtonsPr
         </svg>
       ),
     },
+    */
+    /* WhatsApp — disabled until client provides correct info
     {
       name: "WhatsApp",
       href: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`,
@@ -34,6 +37,7 @@ export default function ShareButtons({ title, url, isFa = true }: ShareButtonsPr
         </svg>
       ),
     },
+    */
     {
       name: "X (Twitter)",
       href: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,

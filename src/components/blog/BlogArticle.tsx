@@ -34,7 +34,7 @@ export function blogArticleMetadata(post: BlogPost, locale: Locale): Metadata {
   const image = absoluteBlogUrl(view.image ?? siteConfig.defaultOgImage, siteConfig.url);
   return {
     title, description, keywords: seo?.keywords ?? post.document?.tags,
-    robots: post.document?.demo ? { index: false, follow: true } : undefined,
+    robots: { index: true, follow: true },
     alternates: { canonical, languages: { "fa-IR": blogPostPath(post, "fa"), "en-US": blogPostPath(post, "en"), "x-default": blogPostPath(post, "fa") } },
     openGraph: {
       title: seo?.openGraph?.title ?? title, description: seo?.openGraph?.description ?? description,

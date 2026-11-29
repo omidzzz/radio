@@ -14,7 +14,13 @@ export default function CTA({ dict, isFa }: CTAProps) {
     <section className="band-dark">
       <div className="section-pad relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <Reveal>
-          <SectionHeader tone="dark" title={dict.home.ctaTitle} subtitle={dict.home.ctaSubtitle} />
+          <div className="mx-auto w-full max-w-2xl">
+            <SectionHeader
+              tone="dark"
+              title={dict.home.ctaTitle}
+              subtitle={dict.home.ctaSubtitle}
+            />
+          </div>
         </Reveal>
 
         <Reveal delay={150}>

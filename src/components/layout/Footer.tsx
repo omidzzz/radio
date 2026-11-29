@@ -11,13 +11,7 @@ import OfficeHours from "@/components/ui/OfficeHours";
 import { HoursLabel } from "@/components/providers/ClinicCopyProvider";
 import OfficeStatus from "@/components/ui/OfficeStatus";
 import type { Locale } from "@/lib/i18n/config";
-import {
-  InstagramIcon,
-  MailIcon,
-  PhoneIcon,
-  TelegramIcon,
-  WhatsAppIcon,
-} from "@/components/ui/icons";
+import { MailIcon, PhoneIcon, InstagramIcon } from "@/components/ui/icons";
 
 type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -56,6 +50,7 @@ export default function Footer() {
     Icon: IconComponent;
     hoverClasses: string;
   }[] = [
+    /* Telegram — disabled until client provides correct info
     {
       href: siteConfig.socials?.telegram ?? "https://t.me/radiotherapyclinic",
       label: "Telegram",
@@ -63,6 +58,8 @@ export default function Footer() {
       hoverClasses:
         "hover:border-sky-400/50 hover:bg-sky-500/15 hover:text-sky-400",
     },
+    */
+    /* WhatsApp — disabled until client provides correct info
     {
       href: siteConfig.socials?.whatsapp ?? "https://wa.me/1234567890",
       label: "WhatsApp",
@@ -70,8 +67,9 @@ export default function Footer() {
       hoverClasses:
         "hover:border-green-400/50 hover:bg-green-500/15 hover:text-green-400",
     },
+    */
     {
-      href: siteConfig.socials?.instagram ?? "https://instagram.com/radiotherapyclinic",
+      href: siteConfig.socials?.instagram ?? "https://www.instagram.com/dr.parighadamgahi/",
       label: "Instagram",
       Icon: InstagramIcon,
       hoverClasses:

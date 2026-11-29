@@ -80,9 +80,12 @@ export default async function LatestPosts({
                       timeZone: "UTC",
                     })
                   : null;
+                // Use readMinutes computed from actual article content (stored
+                // in SQLite during post creation/update), not title+excerpt.
+                const readMinutes = post.readMinutes ?? Math.max(1, Math.ceil(((post.titleFA || "") + " " + (post.excerptFA || "")).replace(/<[^>]*>/g, " ").trim().split(/\s+/).filter(Boolean).length / 180));
                 const readTime = isFa
-                  ? `${toFarsiDigits(post.readMinutes)} دقیقه`
-                  : `${post.readMinutes} min`;
+                  ? `${toFarsiDigits(readMinutes)} دقیقه`
+                  : `${readMinutes} min`;
 
                 return (
                   <article

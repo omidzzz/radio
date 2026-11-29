@@ -60,54 +60,9 @@ export const metadata: Metadata = {
     default: siteConfig.title.fa,
     template: `%s | ${siteConfig.shortName}`,
   },
-  description: siteConfig.description.fa,
-  keywords: [...siteConfig.keywords],
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
-  alternates: {
-    canonical: "/fa",
-    languages: {
-      "fa-IR": `${siteConfig.url}/fa`,
-      "en-US": `${siteConfig.url}/en`,
-      "x-default": `${siteConfig.url}/fa`,
-    },
-  },
-  openGraph: {
-    title: siteConfig.title.fa,
-    description: siteConfig.description.fa,
-    type: "website",
-    locale: siteConfig.locale,
-    alternateLocale: siteConfig.alternateLocale,
-    siteName: siteConfig.name,
-    url: `${siteConfig.url}/fa`,
-    images: [
-      {
-        url: siteConfig.defaultOgImage,
-        width: 1200,
-        height: 630,
-        alt: siteConfig.name,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.title.fa,
-    description: siteConfig.description.fa,
-    images: [siteConfig.defaultOgImage],
-    creator: siteConfig.twitterHandle,
-    site: siteConfig.twitterHandle,
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
   icons: {
     icon: [{ url: "/images/icon-512.png" }],
   },
@@ -151,6 +106,17 @@ export default async function RootLayout({
         data-scroll-behavior="smooth"
       >
       <head>
+        {/* Google Tag Manager: GTM-5R4CJHBX */}
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5R4CJHBX" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            `,
+          }}
+        />
         <JsonLdScript data={jsonLd} />
         <link
           rel="alternate"

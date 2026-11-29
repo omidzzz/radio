@@ -22,7 +22,7 @@ export function localizeBlogPost(post: BlogPost, locale: Locale) {
   const plainText = translation ? blocksToText(translation.content) : body.replace(/<[^>]*>/g, " ");
   return {
     title, excerpt, body, author, category, translation, plainText,
-    readMinutes: Math.max(1, Math.ceil(plainText.split(/\s+/u).filter(Boolean).length / 200)),
+    readMinutes: Math.max(1, Math.ceil(plainText.split(/\s+/u).filter(Boolean).length / (locale === "fa" ? 180 : 220))),
     image: post.document?.featuredImage?.src ?? post.image,
     imageAlt: localizeBlogText(post.document?.featuredImage?.alt, locale, title),
     path: blogPostPath(post, locale),

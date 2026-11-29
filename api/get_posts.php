@@ -36,6 +36,36 @@ try {
         $kind = ($meta['kind'] ?? '') === 'personal' ? 'personal' : 'article';
         unset($translations['__meta']);
 
+        // Compute reading time from actual article content before stripping it.
+        // Extracts plain text from structured blocks or HTML, counts words,
+        // and converts to minutes using language-appropriate WPM.
+        $readMinutes = 1;
+        $faContent = $translations['fa'] ?? null;
+        if (is_array($faContent)) {
+            $raw = $faContent['content'] ?? $faContent['html'] ?? '';
+            if (is_array($raw)) {
+                // Structured BlogBlock array — extract text from each block
+                $texts = [];
+                foreach ($raw as $block) {
+                    if (is_array($block)) {
+                        if (isset($block['text']) && is_string($block['text'])) {
+                            $texts[] = $block['text'];
+                        }
+                        if (isset($block['items']) && is_array($block['items'])) {
+                            foreach ($block['items'] as $item) {
+                                if (is_string($item)) $texts[] = $item;
+                            }
+                        }
+                    }
+                }
+                $plain = implode(' ', $texts);
+            } else {
+                $plain = strip_tags((string) $raw);
+            }
+            $words = count(preg_split('/\s+/', trim($plain)));
+            $readMinutes = max(1, (int) ceil($words / 180)); // Persian ~180 WPM
+        }
+
         // BODIES ARE STRIPPED HERE ON PURPOSE. Every consumer of this index
         // (blog issue grid, home strip, command palette, related-post ranking)
         // reads slug / title / excerpt / tags / cover and nothing else — the
@@ -62,6 +92,7 @@ try {
             'date' => $row['date'] ?? '',
             'tags' => $row['tags'] ? explode(',', $row['tags']) : [],
             'featuredImage' => json_decode($row['featured_image'], true) ?: ['src' => '', 'alt' => ['en' => '', 'fa' => '']],
+            'readMinutes' => $readMinutes,
             'translations' => $translations ?: new stdClass(),
         ];
     }, $rows);

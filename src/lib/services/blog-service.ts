@@ -2,6 +2,7 @@ import db, { prepare } from "@/lib/db/db";
 import { blogCache } from "@/lib/db/cache";
 import { ApiError } from "@/lib/http/api-error";
 import { readStoredBlogDocument } from "@/lib/blog/store";
+import type { Locale } from "@/lib/i18n/config";
 import type {
   BlogComment,
   BlogCommentRow,
@@ -396,16 +397,19 @@ export function getRelatedBlogPosts(
 }
 
 /**
- * Estimate reading time (minutes) from an HTML article body.
- * Strips tags, counts words, assumes ~200 words per minute.
+ * Estimate reading time (minutes) from plain text.
+ * Uses language-appropriate words-per-minute (Persian ~180, English ~220)
+ * and rounds up so short reads never claim zero minutes.
  */
-export function estimateReadMinutes(html: string): number {
-  const text = html
+export function estimateReadMinutes(text: string, locale: Locale = "fa"): number {
+  const words = text
     .replace(/<[^>]*>/g, " ")
     .replace(/&[a-z#0-9]+;/gi, " ")
-    .trim();
-  const words = text.split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 200));
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const wpm = locale === "fa" ? 180 : 220;
+  return Math.max(1, Math.ceil(words / wpm));
 }
 
 /**
@@ -549,7 +553,7 @@ export function createBlogPost(input: {
     input.image ?? null,
     input.readMinutes && Number(input.readMinutes) > 0
       ? Number(input.readMinutes)
-      : estimateReadMinutes(input.bodyFA),
+      : estimateReadMinutes(input.bodyFA, "fa"),
     input.isFeatured ? 1 : 0,
     input.isPublished ? 1 : 0,
     input.publishedAt ?? new Date().toISOString()

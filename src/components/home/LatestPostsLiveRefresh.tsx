@@ -15,6 +15,7 @@ interface LivePostRow {
   date?: unknown;
   tags?: unknown;
   featuredImage?: { src?: unknown } | null;
+  readMinutes?: unknown;
   translations?: Record<string, {
     title?: unknown;
     excerpt?: unknown;
@@ -155,7 +156,17 @@ function mapLivePost(row: LivePostRow, locale: Locale, index: number): BlogPostS
   const categoryFA = stringValue(fa.category) || stringValue((row.tags as unknown[])?.[0]) || "مقالات آموزشی";
   const categoryEN = stringValue(en.category) || categoryFA;
   const excerpt = locale === "fa" ? excerptFA : excerptEN || excerptFA;
-  const words = excerpt.trim().split(/\s+/u).filter(Boolean).length;
+  const title = locale === "fa" ? titleFA : titleEN || titleFA;
+  const words = `${title} ${excerpt}`
+    .trim()
+    .split(/\s+/u)
+    .filter(Boolean).length;
+  const wpm = locale === "fa" ? 180 : 220;
+  // Read time from actual article content (computed by the API from content
+  // before stripping bodies), not title+excerpt. Fall back to title+excerpt
+  // estimation only if the API didn't return readMinutes.
+  const apiReadMinutes = Number(row.readMinutes);
+  const computedReadMinutes = Math.max(1, Math.ceil(words / wpm));
 
   return {
     id,
@@ -169,7 +180,7 @@ function mapLivePost(row: LivePostRow, locale: Locale, index: number): BlogPostS
     categoryFA,
     categoryEN,
     image: stringValue(row.featuredImage?.src) || undefined,
-    readMinutes: Math.max(1, Math.ceil(words / 200)),
+    readMinutes: Number.isFinite(apiReadMinutes) && apiReadMinutes > 0 ? apiReadMinutes : computedReadMinutes,
     publishedAt,
     views: null,
   };

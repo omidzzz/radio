@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 /**
  * Dynamic blog-post SHELL server (single-renderer architecture).
  *
@@ -13,10 +13,10 @@
  *
  * The React runtime then boots, BlogPostDynamic reads the slug from the
  * pathname, fetches /api/get_post.php and renders the article through
- * BlogPostLive — the SAME renderer every prerendered post uses. One
+ * BlogPostLive â€” the SAME renderer every prerendered post uses. One
  * style, one TOC, one cursor, one navbar. No duplicated chrome here.
  *
- * ── HYDRATION CONSTRAINT ─────────────────────────────────────────────
+ * â”€â”€ HYDRATION CONSTRAINT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
  * The shell is a prerendered React document whose <head> matches the
  * client-side tree built from its embedded RSC payload. React 19 hydrates
  * <head> strictly: ADDING or REMOVING head elements (as the previous
@@ -24,7 +24,7 @@
  * client tree, so every DB-published post crashed during hydration with
  * "Minified React error #418 (server rendered HTML didn't match the
  * client)". The swaps below only replace VALUES inside EXISTING head
- * elements — React tolerates that during hydration — so the served head
+ * elements â€” React tolerates that during hydration â€” so the served head
  * stays structurally identical to the shell's and hydration never
  * regresses. Do NOT add/remove <title>, <meta>, <link> or <script>
  * elements here.
@@ -46,8 +46,8 @@ function abs_url($src) {
 
 /** Meta description from a post excerpt: collapse whitespace, then cut on a
  *  word boundary at (or just under) $max characters. The previous hard
- *  mb_substr() cut left SERP snippets ending mid-word — "...maps three
- *  competing fram" — which reads like a broken page in search results. */
+ *  mb_substr() cut left SERP snippets ending mid-word â€” "...maps three
+ *  competing fram" â€” which reads like a broken page in search results. */
 function meta_description($text, $max = 158) {
     $text = trim(preg_replace('/\s+/u', ' ', strip_tags((string)$text)));
     if ($text === '') return '';
@@ -56,12 +56,12 @@ function meta_description($text, $max = 158) {
     // Drop the partial trailing word, then any dangling punctuation, and mark
     // the truncation so the snippet never looks chopped off.
     $cut = preg_replace('/\s+\S*$/u', '', $cut);
-    $cut = rtrim($cut, " \t\n\r\0\x0B.,;:!?،؛-");
-    return $cut . '…';
+    $cut = rtrim($cut, " \t\n\r\0\x0B.,;:!?ØŒØ›-");
+    return $cut . 'â€¦';
 }
 
-/** Replace the value of the first `$attr="…"` inside the first tag
- *  matched by `$tagPattern` — an IN-PLACE swap that never removes or
+/** Replace the value of the first `$attr="â€¦"` inside the first tag
+ *  matched by `$tagPattern` â€” an IN-PLACE swap that never removes or
  *  adds elements (required so React hydration of the shell head stays
  *  structurally consistent). A pattern miss leaves the document as-is. */
 function set_attr($html, $tagPattern, $attr, $value) {
@@ -71,20 +71,19 @@ function set_attr($html, $tagPattern, $attr, $value) {
             return preg_replace(
                 '~' . preg_quote($attr, '~') . '="[^"]*"~i',
                 $attr . '="' . $value . '"',
-                $m[0],
-                1
+                $m[0]
             );
         },
         $html,
-        1
+        -1
     );
 }
 function fail($locale, $code) {
     http_response_code($code);
-    $back = $locale === 'fa' ? 'بازگشت به نوشته‌ها' : 'Back to writing';
+    $back = $locale === 'fa' ? 'Ø¨Ø§Ø²Ú¯Ø´Øª Ø¨Ù‡ Ù†ÙˆØ´ØªÙ‡â€ŒÙ‡Ø§' : 'Back to writing';
     echo '<!DOCTYPE html><html lang="' . esc($locale) . '"><head><meta charset="utf-8">'
        . '<meta name="viewport" content="width=device-width, initial-scale=1">'
-       . '<meta name="robots" content="noindex"><title>' . ($locale === 'fa' ? 'یافت نشد' : 'Not found') . '</title></head>'
+       . '<meta name="robots" content="noindex"><title>' . ($locale === 'fa' ? 'ÛŒØ§ÙØª Ù†Ø´Ø¯' : 'Not found') . '</title></head>'
        . '<body style="background:#020503;color:#ecffe9;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center">'
        . '<p style="color:#8fa294">404</p><a style="color:#b8ff00" href="/' . esc($locale) . '/blog/">' . esc($back) . '</a></body></html>';
     exit;
@@ -162,7 +161,7 @@ $dbFaUrl  = 'https://drparighadamgahi.ir/fa/blog/' . esc($slug) . '/';
 $dbImage  = $cover !== '' ? esc($cover) : '';
 $dbLocale = $fa ? 'fa_IR' : 'en_US';
 /* JSON SEO title takes precedence; otherwise use the localized post title. */
-$siteName = $fa ? 'دکتر پری قدمگاهی' : 'Dr. Pari Ghadamgahi';
+$siteName = $fa ? 'Ø¯Ú©ØªØ± Ù¾Ø±ÛŒ Ù‚Ø¯Ù…Ú¯Ø§Ù‡ÛŒ' : 'Dr. Pari Ghadamgahi';
 $html = preg_replace(
     '~<title>.*?</title>~is',
     '<title>' . $dbTitle . ' | ' . esc($siteName) . '</title>',
@@ -173,16 +172,16 @@ $html = preg_replace(
 /* JSON SEO description, falling back to the localized excerpt. */
 $html = set_attr($html, '~<meta\s+[^>]*name="description"[^>]*/?>~i', 'content', esc(meta_description($seoDescription)));
 
-/* name="keywords" — authored per-locale SEO payload: focus keyword first,
+/* name="keywords" â€” authored per-locale SEO payload: focus keyword first,
    then the keyword string split on ASCII and Persian commas, deduped.
    The shell ships a placeholder meta purely so this swap can target an
    EXISTING element (hydration contract: never add head nodes). Posts
-   without an SEO payload get an empty content — never the placeholder. */
+   without an SEO payload get an empty content â€” never the placeholder. */
 $kwList = array();
 $focusKw = trim((string)($seo['focusKeyword'] ?? ''));
 if ($focusKw !== '') $kwList[] = $focusKw;
 $seoKeywords = $seo['keywords'] ?? [];
-if (is_string($seoKeywords)) $seoKeywords = preg_split('~[,،]~u', $seoKeywords) ?: [];
+if (is_string($seoKeywords)) $seoKeywords = preg_split('~[,ØŒ]~u', $seoKeywords) ?: [];
 if (!is_array($seoKeywords)) $seoKeywords = [];
 foreach ($seoKeywords as $kw) {
     if (!is_string($kw)) continue;
@@ -200,7 +199,7 @@ $html = set_attr(
 /* rel="canonical" */
 $html = set_attr($html, '~<link\s+[^>]*rel="canonical"[^>]*/?>~i', 'href', $dbUrl);
 
-/* hreflang alternates — shell emits BCP-47 language tags. */
+/* hreflang alternates â€” shell emits BCP-47 language tags. */
 $html = set_attr($html, '~<link\s+[^>]*hrefLang="en-US"[^>]*/?>~i', 'href', $dbEnUrl);
 $html = set_attr($html, '~<link\s+[^>]*hrefLang="fa-IR"[^>]*/?>~i', 'href', $dbFaUrl);
 $html = set_attr($html, '~<link\s+[^>]*hrefLang="x-default"[^>]*/?>~i', 'href', $dbFaUrl);
@@ -226,4 +225,78 @@ if ($dbImage !== '') {
     $html = set_attr($html, '~<meta\s+[^>]*name="twitter:image"[^>]*/?>~i', 'content', $dbImage);
 }
 
+/* name="robots" â€” real published posts must be indexable */
+$html = set_attr(
+    $html,
+    '~<meta\\s+[^>]*name="robots"[^>]*\\/?>~i',
+    'content',
+    'index, follow'
+);
+
+/* ── Deduplicate head elements ──
+   set_attr() rewrites ALL matching tags to the article's real SEO values.
+   Remove any remaining duplicates so only the first occurrence (now
+   carrying correct article data) survives. This prevents conflicting
+   robots directives, duplicate canonicals, and duplicate og/twitter tags. */
+$html = preg_replace_callback(
+    '~<meta\s+[^>]*name="([^"]+)"[^>]*\s*/?>~i',
+    function ($m) {
+        static $seen = [];
+        $name = strtolower($m[1]);
+        if (isset($seen[$name])) return '';
+        $seen[$name] = true;
+        return $m[0];
+    },
+    $html
+);
+
+$html = preg_replace_callback(
+    '~<link\s+[^>]*rel="canonical"[^>]*\s*/?>~i',
+    function ($m) {
+        static $seen = [];
+        if (isset($seen['canonical'])) return '';
+        $seen['canonical'] = true;
+        return $m[0];
+    },
+    $html
+);
+
+$html = preg_replace_callback(
+    '~<link\s+[^>]*rel="alternate"[^>]*hrefLang="([^"]+)"[^>]*\s*/?>~i',
+    function ($m) {
+        static $seen = [];
+        $lang = strtolower($m[1]);
+        if (isset($seen[$lang])) return '';
+        $seen[$lang] = true;
+        return $m[0];
+    },
+    $html
+);
+
+$html = preg_replace_callback(
+    '~<meta\s+[^>]*property="og:([^"]+)"[^>]*\s*/?>~i',
+    function ($m) {
+        static $seen = [];
+        $prop = strtolower($m[1]);
+        if (isset($seen[$prop])) return '';
+        $seen[$prop] = true;
+        return $m[0];
+    },
+    $html
+);
+
+$html = preg_replace_callback(
+    '~<meta\s+[^>]*name="twitter:([^"]+)"[^>]*\s*/?>~i',
+    function ($m) {
+        static $seen = [];
+        $prop = strtolower($m[1]);
+        if (isset($seen[$prop])) return '';
+        $seen[$prop] = true;
+        return $m[0];
+    },
+    $html
+);
+
 echo $html;
+
+

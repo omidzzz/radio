@@ -253,6 +253,3 @@ function requireAdminSession(): void
         exit;
     }
 }
-
-?>
-

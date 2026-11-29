@@ -84,22 +84,6 @@ const MRI_CSS = `
 `;
 
 export default function Equipment({ isFa, modalities = [] }: EquipmentProps) {
-  const specs = [
-    { label: isFa ? "قدرت میدان مغناطیسی" : "Field Strength", value: "3.0 T" },
-    {
-      label: isFa ? "قطر دهانه دستگاه" : "Bore Diameter",
-      value: isFa ? "۷۰ سانتی‌متر" : "70 cm wide-bore",
-    },
-    {
-      label: isFa ? "میانگین زمان اسکن" : "Avg. Scan Time",
-      value: isFa ? "۱۸ تا ۳۵ دقیقه" : "18–35 min",
-    },
-    {
-      label: isFa ? "دقت تفکیک برش" : "Slice Resolution",
-      value: isFa ? "۰.۵ میلی‌متر" : "0.5 mm",
-    },
-  ];
-
   return (
     <section className="content-visibility band-dark section-pad pt-2! sm:pt-12! lg:pt-(--section-y)!">
       <div className="pointer-events-none absolute inset-x-0 top-[30%] hidden h-px bg-gradient-to-r from-transparent via-[#e3c67e]/20 to-transparent lg:block" />
@@ -481,37 +465,7 @@ export default function Equipment({ isFa, modalities = [] }: EquipmentProps) {
             />
           </Reveal>
 
-          <dl className="mt-8 grid grid-cols-1 gap-4 border-t border-white/10 pt-8 sm:grid-cols-2 sm:gap-6">
-            {specs.map((s) => (
-              <div key={s.label} className="cursor-default">
-                <dt className="text-[11px] font-semibold uppercase tracking-wide text-muted">
-                  {s.label}
-                </dt>
-                <dd className="mt-1.5 text-xl font-semibold text-white">
-                  {s.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          {modalities.length > 0 && (
-            <Reveal delay={150} className="mt-8">
-              <ul className="flex flex-wrap items-center gap-2">
-                {modalities.map((item) => (
-                  <li
-                    key={item}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white/70 transition-colors duration-300 hover:border-primary/50 hover:text-white"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-[#e3c67e]/70"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          )}
+         
         </div>
       </div>
     </section>

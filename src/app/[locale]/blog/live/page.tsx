@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // serving a post shell. Keep a real localized fallback for direct shell use.
   return {
     title: locale === "fa" ? "مقاله" : "Article",
-    robots: { index: false, follow: true },
+    robots: { index: true, follow: true },
     openGraph: {
       title: locale === "fa" ? "مقاله" : "Article",
       type: "article",

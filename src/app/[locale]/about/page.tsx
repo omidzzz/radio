@@ -186,8 +186,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             </p>
             <p className="mt-3 text-sm text-text-secondary">
               {isFa
-                ? "اساتید راهنما: دکتر ساسان زرمجو و دکتر حجت‌الله شهپریان"
-                : "Supervisors: Dr. Sasan Zarmoju and Dr. Hojat-ollah Shahprian"}
+                ? "اساتید راهنما: دکتر ساسان زرمجو و دکتر حجت‌الله شهبازیان"
+                : "Supervisors: Dr. Sasan Zarmoju and Dr. Hojat-ollah Shahbazian"}
             </p>
           </div>
         </div>

@@ -31,10 +31,22 @@ export default function HeroMobile({
       }
     >
       <div className="hero-mobile-visual relative z-10 mx-auto w-full px-6 pt-4 sm:max-w-88 sm:px-8">
-        <div className="hero-mobile-halo absolute inset-[5%_9%_0]" aria-hidden="true" />
-        <div className="hero-mobile-orbit absolute inset-[2%_4%_3%]" aria-hidden="true" />
-        <div className="hero-mobile-grid absolute inset-[10%_3%_8%]" aria-hidden="true" />
-        <div className="hero-mobile-crosshair absolute right-[13%] top-[16%] h-10 w-10" aria-hidden="true">
+        <div
+          className="hero-mobile-halo absolute inset-[5%_9%_0]"
+          aria-hidden="true"
+        />
+        <div
+          className="hero-mobile-orbit absolute inset-[2%_4%_3%]"
+          aria-hidden="true"
+        />
+        <div
+          className="hero-mobile-grid absolute inset-[10%_3%_8%]"
+          aria-hidden="true"
+        />
+        <div
+          className="hero-mobile-crosshair absolute right-[13%] top-[16%] h-10 w-10"
+          aria-hidden="true"
+        >
           <span />
           <span />
           <i />
@@ -62,7 +74,7 @@ export default function HeroMobile({
 
       <div className="relative z-10 flex flex-col px-5 pb-[calc(2.75rem+env(safe-area-inset-bottom))] sm:px-6">
         <div className="hero-mobile-copy-panel flex flex-col items-center justify-start gap-4 py-4 text-center">
-          <span className="hero-surface hero-panel-compact anim-fade-up inline-flex self-start items-center gap-2.5 rounded-full border border-primary/35 bg-primary/12 text-xs font-medium text-gold transition-colors duration-200 hover:border-primary/70 hover:bg-primary/20">
+          <span className="hero-surface hero-panel-compact anim-fade-up inline-flex self-center items-center gap-2.5 rounded-full border border-primary/35 bg-primary/12 text-xs font-medium text-gold transition-colors duration-200 hover:border-primary/70 hover:bg-primary/20">
             <span className="relative flex h-2 w-2">
               <span className="absolute hidden h-full w-full animate-ping rounded-full opacity-75 motion-reduce:animate-none sm:inline-flex bg-primary-fill-hover" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-primary-fill-hover" />
@@ -75,7 +87,12 @@ export default function HeroMobile({
           <h1 className="anim-fade-up delay-200 font-black leading-[1.1] tracking-tight slide-main-heading text-shadow-lg sm:mt-6 text-wrap-balance text-[clamp(1.5rem,0.9rem+3vw,2.25rem)] mt-4 max-w-full">
             {dict.home.heroTitle1}
           </h1>
-          <p className={`anim-fade-up delay-300 mt-2 max-w-[46ch] text-2xl sm:text-3xl font-semibold leading-[1.15] tracking-tight text-gold text-wrap-balance${isFa ? " leading-[1.5] text-wrap-pretty" : ""}`}>
+
+          <p
+            className={`anim-fade-up delay-300 mt-2 max-w-[46ch] text-2xl sm:text-3xl font-semibold leading-[1.15] tracking-tight text-gold text-wrap-balance${
+              isFa ? " leading-[1.5] text-wrap-pretty" : ""
+            }`}
+          >
             {dict.home.heroTitle2}
           </p>
 
@@ -87,14 +104,18 @@ export default function HeroMobile({
 
           <ul
             className="anim-fade-up delay-350 flex max-w-lg flex-wrap justify-center gap-2 text-xs font-semibold text-text-primary"
-            aria-label={isFa ? "دستاوردهای حرفه‌ای" : "Professional achievements"}
+            aria-label={
+              isFa ? "دستاوردهای حرفه‌ای" : "Professional achievements"
+            }
           >
             <li className="inline-flex self-start rounded-full border border-highlight/35 bg-deep/70 px-3 py-1.5 text-highlight">
               {isFa ? "دارای بورد تخصصی" : "Board-certified specialist"}
             </li>
+
             <li className="inline-flex self-start rounded-full border border-border bg-surface/80 px-3 py-1.5">
-              {isFa ? "تمرکز بر نوروانکولوژی" : "Neuro-oncology focus"}
+              {isFa ? "پرتودرمانی پیشرفته" : "Advanced Radiotherapy"}
             </li>
+
             <li className="inline-flex self-start rounded-full border border-border bg-surface/80 px-3 py-1.5">
               {isFa ? "۳ مقاله منتشرشده" : "3 published articles"}
             </li>
@@ -112,6 +133,7 @@ export default function HeroMobile({
               </span>
               {isFa ? "مشاهده نوبت‌های آزاد" : "View available appointments"}
             </button>
+
             <button
               type="button"
               onClick={openBookingModal}
@@ -121,6 +143,7 @@ export default function HeroMobile({
                 {dict.home.bookConsultation}
               </span>
             </button>
+
             <Link
               href={servicesHref}
               prefetch={false}
