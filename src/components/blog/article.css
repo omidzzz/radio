@@ -7,6 +7,7 @@
   overflow: clip;
 }
 .blog-shell { width: min(100%, 78rem); margin-inline: auto; padding-inline: 1rem; }
+#live-article-snapshot:not(:empty) + .live-article-loading { display: none; }
 @media (min-width: 640px) {
   .blog-shell { padding-inline: 1.5rem; }
 }
@@ -89,7 +90,7 @@ html[dir="rtl"] .blog-meta { justify-content: flex-end; }
   border-radius: 999px;
 }
 .blog-cover { margin-top: 1.75rem; border: 1px solid color-mix(in srgb, var(--color-border) 85%, transparent); border-radius: 1.5rem; overflow: hidden; background: var(--color-surface); box-shadow: var(--elevation-card); }
-.blog-cover img { width: 100%; max-height: 34rem; object-fit: cover; }
+.blog-cover img { width: 100%; aspect-ratio: 16 / 9; height: auto; max-height: 34rem; object-fit: cover; }
 .blog-demo { padding: 1rem 1.25rem; margin-top: 1.5rem; border-inline-start: 3px solid var(--color-gold); background: color-mix(in srgb, var(--color-gold-soft) 42%, var(--color-surface)); border-radius: 1rem; font-size: .9rem; line-height: 1.9; box-shadow: var(--elevation-card); }
 .blog-layout { display: grid; gap: 2.25rem; padding-block: 2rem 4.5rem; }
 .blog-layout > * { min-width: 0; }
@@ -285,6 +286,7 @@ html[dir="rtl"] .blog-meta { justify-content: flex-end; }
 }
 .article-header-inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
 .article-head {
@@ -325,6 +327,9 @@ html[dir="rtl"] .article-eyebrow {
 html[lang="fa"] .article-title {
   line-height: 1.5;
   letter-spacing: 0;
+}
+@media (max-width: 767px) {
+  .article-title { font-size: var(--type-title-mobile); }
 }
 .article-deck {
   font-size: var(--type-subtitle);
@@ -843,6 +848,7 @@ html[dir="rtl"] .article-related-title { text-align: start; }
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  flex-wrap: wrap;
   font-size: var(--type-caption);
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -852,7 +858,6 @@ html[dir="rtl"] .article-related-title { text-align: start; }
   background: color-mix(in srgb, var(--color-gold-soft) 22%, var(--color-surface));
   color: var(--color-text-tertiary);
   line-height: 1.4;
-  white-space: nowrap;
   transition: all var(--dur-fast) var(--ease-soft);
 }
 .ai-disclosure:hover {
